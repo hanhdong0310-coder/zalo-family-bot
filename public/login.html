@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Đăng nhập · Zalo Family Bot</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body class="center">
+  <form id="login" class="card narrow">
+    <h1>Zalo Family Bot</h1>
+    <label>Tên đăng nhập<input name="username" value="admin" autocomplete="username" required /></label>
+    <label>Mật khẩu<input name="password" type="password" autocomplete="current-password" required autofocus /></label>
+    <button type="submit">Đăng nhập</button>
+    <p id="err" class="error" role="alert"></p>
+    <p class="hint">Mật khẩu được in ra cửa sổ dòng lệnh ở lần chạy đầu tiên. Quên mật khẩu: chạy <code>npm run reset-password</code>.</p>
+  </form>
+  <script src="/login.js"></script>
+</body>
+</html>

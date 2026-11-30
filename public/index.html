@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Zalo Family Bot</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <strong>Zalo Family Bot</strong>
+    <span id="zalo-status" class="pill">…</span>
+    <span class="spacer"></span>
+    <span id="who"></span>
+    <button id="logout" class="ghost">Đăng xuất</button>
+  </header>
+
+  <main>
+    <section class="card" id="kill">
+      <div class="row">
+        <div>
+          <h2>Công tắc tổng</h2>
+          <p class="hint">TẮT = bot không đọc, không gọi AI, không soạn, không gửi gì cả.</p>
+        </div>
+        <button id="bot-toggle" class="big">…</button>
+      </div>
+    </section>
+
+    <section class="card" id="zalo-login" hidden>
+      <h2>Đăng nhập Zalo</h2>
+      <p class="hint warn">Nên dùng <b>nick Zalo phụ</b> để thử trước. Thư viện này không chính thức, có rủi ro bị khóa nick.</p>
+      <button id="btn-qr">Tạo mã QR</button>
+      <p id="qr-msg"></p>
+      <img id="qr-img" alt="Mã QR đăng nhập Zalo" hidden />
+    </section>
+
+    <section class="card">
+      <h2>Nháp chờ duyệt <span id="draft-count" class="pill">0</span></h2>
+      <p class="hint">AI soạn sẵn, chị sửa nếu cần rồi bấm Gửi. Không bấm thì không có gì được gửi.</p>
+      <div id="drafts"></div>
+    </section>
+
+    <section class="card">
+      <h2>Cuộc chat</h2>
+      <p class="hint">Cuộc chat xuất hiện ở đây khi có tin nhắn mới. Mặc định <b>không cuộc nào được phép</b>. Trong nhóm, bot chỉ trả lời khi có người tag chị, trả lời (quote) tin của chị, hoặc gọi đúng tên ở mục "Tên gọi".</p>
+      <input id="thread-search" placeholder="Tìm cuộc chat…" />
+      <ul id="threads" class="list"></ul>
+    </section>
+
+    <section class="card">
+      <h2>Cài đặt AI</h2>
+      <form id="settings" class="grid">
+        <label>Địa chỉ API (tương thích OpenAI)<input name="llmBaseUrl" /></label>
+        <label>Model<input name="llmModel" /></label>
+        <label>API key<input name="llmApiKey" type="password" autocomplete="off" /></label>
+        <label class="wide">Vai trò và giọng điệu<textarea name="persona" rows="3"></textarea></label>
+        <label class="wide">Thông tin gia đình (bot được dùng khi trả lời)
+          <textarea name="familyNotes" rows="5" placeholder="Ví dụ: Bé Na học lớp 2, tan học 16h30. Mẹ dị ứng tôm. Chủ nhật cả nhà về ông bà nội."></textarea></label>
+        <label>Tên gọi khiến bot trả lời trong nhóm<input name="triggerNames" placeholder="Ví dụ: chị Hai, Hanah" /></label>
+        <label>Tiền tố tin của bot<input name="botPrefix" /></label>
+        <label>Số tin ngữ cảnh<input name="contextSize" type="number" min="0" max="50" /></label>
+        <label>Chờ giữa 2 lần trả lời / cuộc chat (giây)<input name="cooldownSec" type="number" min="5" max="3600" /></label>
+        <label>Tối đa số trả lời / phút (tổng)<input name="maxPerMinute" type="number" min="1" max="30" /></label>
+        <label class="check"><input name="logContent" type="checkbox" /> Ghi nội dung tin nhắn vào nhật ký</label>
+        <div class="wide row">
+          <button type="submit">Lưu</button>
+          <button type="button" id="test-llm" class="ghost">Thử kết nối AI</button>
+          <span id="settings-msg"></span>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Tài khoản</h2>
+      <form id="pw" class="grid">
+        <label>Mật khẩu hiện tại<input name="currentPassword" type="password" autocomplete="current-password" required /></label>
+        <label>Mật khẩu mới (≥ 10 ký tự)<input name="newPassword" type="password" autocomplete="new-password" required /></label>
+        <label>Nhập lại mật khẩu mới<input name="confirmPassword" type="password" autocomplete="new-password" required /></label>
+        <div class="wide row"><button type="submit">Đổi mật khẩu</button><span id="pw-msg"></span></div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Nhật ký</h2>
+      <ul id="logs" class="list logs"></ul>
+    </section>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
